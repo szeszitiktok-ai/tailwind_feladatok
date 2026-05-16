@@ -1,0 +1,173 @@
+
+<style>
+  .task-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .badge { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: var(--border-radius-md); font-weight: 500; margin-bottom: 0.75rem; }
+  .badge-easy { background: #EAF3DE; color: #3B6D11; }
+  .badge-medium { background: #FAEEDA; color: #854F0B; }
+  .badge-hard { background: #FCEBEB; color: #A32D2D; }
+  .tab-btn { background: none; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 6px 16px; cursor: pointer; font-size: 14px; color: var(--color-text-secondary); margin-right: 8px; }
+  .tab-btn.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-secondary); font-weight: 500; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .code-block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; font-family: var(--font-mono); font-size: 13px; margin: 0.75rem 0; overflow-x: auto; white-space: pre; border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+  .hint-btn { font-size: 13px; color: var(--color-text-secondary); cursor: pointer; background: none; border: none; padding: 0; text-decoration: underline; }
+  .hint { display: none; background: #E6F1FB; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; font-size: 13px; color: #185FA5; margin-top: 0.5rem; }
+  .task-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 0.5rem; }
+  .task-desc { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin: 0 0 0.5rem; }
+  .section-label { font-size: 12px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin: 1rem 0 0.4rem; }
+  .ask-btn { font-size: 13px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 5px 12px; cursor: pointer; background: none; color: var(--color-text-secondary); margin-top: 0.75rem; }
+  .ask-btn:hover { background: var(--color-background-secondary); }
+</style>
+
+<h2 class="sr-only">Tailwind CSS gyakorló feladatok technikumi diákoknak</h2>
+
+<div style="padding: 1rem 0 0.5rem;">
+  <div style="margin-bottom: 1.25rem;">
+    <button class="tab-btn active" onclick="showTab('alap')">🟢 Alapszint</button>
+    <button class="tab-btn" onclick="showTab('kozepes')">🟡 Középszint</button>
+    <button class="tab-btn" onclick="showTab('nehez')">🔴 Haladó</button>
+  </div>
+
+  <!-- ALAPSZINT -->
+  <div id="tab-alap" class="tab-content active">
+
+    <div class="task-card">
+      <span class="badge badge-easy">Alapszint — 1. feladat</span>
+      <p class="task-title">Névjegykártya</p>
+      <p class="task-desc">Készíts egy egyszerű névjegykártyát egy személy nevével és e-mail címével. A kártyának legyen kerekített sarka, árnyéka, fehér háttere és belső margója.</p>
+      <div class="section-label">Kiindulási alap</div>
+      <div class="code-block">&lt;div class="???"&gt;
+  &lt;h2 class="???"&gt;Kiss Péter&lt;/h2&gt;
+  &lt;p class="???"&gt;kiss.peter@email.hu&lt;/p&gt;
+&lt;/div&gt;</div>
+      <div class="section-label">Elvárt osztályok köre</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">bg-white · rounded-xl · shadow-md · p-6 · text-xl · font-bold · text-gray-500 · text-sm</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">A div-re tedd: <code>bg-white rounded-xl shadow-md p-6</code><br>A h2-re: <code>text-xl font-bold text-gray-800</code><br>A p-re: <code>text-sm text-gray-500</code></div>
+    </div>
+
+    <div class="task-card">
+      <span class="badge badge-easy">Alapszint — 2. feladat</span>
+      <p class="task-title">Gomb állapotok</p>
+      <p class="task-desc">Hozz létre három gombot: egy kék elsődleges, egy piros törlés és egy szürke mégse gombot. Minden gomb hover esetén sötétedjen el.</p>
+      <div class="section-label">Kiindulási alap</div>
+      <div class="code-block">&lt;button class="???"&gt;Mentés&lt;/button&gt;
+&lt;button class="???"&gt;Törlés&lt;/button&gt;
+&lt;button class="???"&gt;Mégse&lt;/button&gt;</div>
+      <div class="section-label">Amit használj</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">bg-blue-500 · bg-red-500 · bg-gray-300 · hover:bg-blue-600 · text-white · px-4 py-2 · rounded-lg · font-medium</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">Kék gomb: <code>bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg</code><br>Piros: ugyanez red-del, szürke: <code>bg-gray-300 hover:bg-gray-400 text-gray-800</code></div>
+    </div>
+
+    <div class="task-card">
+      <span class="badge badge-easy">Alapszint — 3. feladat</span>
+      <p class="task-title">Szöveges doboz</p>
+      <p class="task-desc">Hozz létre egy fehér hátterű, keret nélküli beviteli mezőt (input) és egy szöveges területet (textarea), amelyek fókuszra kék keretet kapnak.</p>
+      <div class="section-label">Amit használj</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">border · border-gray-300 · rounded-md · p-2 · w-full · focus:outline-none · focus:ring-2 · focus:ring-blue-500</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">Mindkét elemre: <code>w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500</code></div>
+    </div>
+
+  </div>
+
+  <!-- KÖZÉPSZINT -->
+  <div id="tab-kozepes" class="tab-content">
+
+    <div class="task-card">
+      <span class="badge badge-medium">Középszint — 1. feladat</span>
+      <p class="task-title">Termék kártya rács</p>
+      <p class="task-desc">Készíts 3 termék kártyát flexbox vagy grid segítségével egymás mellé. Minden kártyán legyen kép, terméknév, ár és egy "Kosárba" gomb. Mobilon egymás alá kerüljenek.</p>
+      <div class="section-label">Fontos osztályok</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">grid · grid-cols-1 · md:grid-cols-3 · gap-4 · w-full · object-cover · aspect-video · rounded-t-xl · mt-auto</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">Konténer: <code>grid grid-cols-1 md:grid-cols-3 gap-4</code><br>Kártya: <code>flex flex-col bg-white rounded-xl shadow p-4</code><br>Gomb alulra: tedd a gombot egy <code>mt-auto</code> osztályú div-be</div>
+    </div>
+
+    <div class="task-card">
+      <span class="badge badge-medium">Középszint — 2. feladat</span>
+      <p class="task-title">Navbar navigáció</p>
+      <p class="task-desc">Készíts egy navigációs sávot, ahol bal oldalon van a logó/cím, jobb oldalon pedig 3 menüpont. A háttér legyen sötét, a szöveg fehér, és az aktív elem legyen aláhúzva.</p>
+      <div class="section-label">Kiindulási alap</div>
+      <div class="code-block">&lt;nav class="???"&gt;
+  &lt;span class="???"&gt;MySite&lt;/span&gt;
+  &lt;ul class="???"&gt;
+    &lt;li&gt;&lt;a href="#" class="???"&gt;Főoldal&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Rólunk&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Kapcsolat&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</div>
+      <div class="section-label">Amit használj</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">flex · justify-between · items-center · bg-gray-900 · text-white · px-6 py-4 · flex gap-6 · underline · hover:text-gray-300</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">nav: <code>flex justify-between items-center bg-gray-900 text-white px-6 py-4</code><br>ul: <code>flex gap-6 list-none</code><br>aktív link: <code>underline</code></div>
+    </div>
+
+    <div class="task-card">
+      <span class="badge badge-medium">Középszint — 3. feladat</span>
+      <p class="task-title">Bejelentkezési form</p>
+      <p class="task-desc">Készíts egy középre igazított bejelentkezési oldalt email és jelszó mezőkkel, "Bejelentkezés" gombbal. Az oldal közepén függőlegesen és vízszintesen is középen jelenjen meg a form.</p>
+      <div class="section-label">Amit használj</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">min-h-screen · flex · items-center · justify-center · bg-gray-100 · max-w-sm · mx-auto · space-y-4 · w-full</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">Külső div: <code>min-h-screen flex items-center justify-center bg-gray-100</code><br>Form doboz: <code>bg-white p-8 rounded-xl shadow-md w-full max-w-sm</code></div>
+    </div>
+
+  </div>
+
+  <!-- HALADÓ -->
+  <div id="tab-nehez" class="tab-content">
+
+    <div class="task-card">
+      <span class="badge badge-hard">Haladó — 1. feladat</span>
+      <p class="task-title">Reszponzív dashboard</p>
+      <p class="task-desc">Készíts egy adminisztrátori irányítópult vázlatot: bal oldali fix menüsáv (mobilon eltűnik), jobb oldalon 4 statisztikai kártya rácsa, alatta egy táblázat. Mobilon minden egymás alá kerüljön.</p>
+      <div class="section-label">Amit használj</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">lg:flex · lg:w-64 · hidden lg:block · flex-1 · grid-cols-2 · lg:grid-cols-4 · overflow-x-auto · border-collapse · divide-y</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">Fő konténer: <code>lg:flex min-h-screen</code><br>Oldalsáv: <code>hidden lg:block w-64 bg-gray-800 text-white</code><br>Tartalom: <code>flex-1 p-6</code><br>Kártyák: <code>grid grid-cols-2 lg:grid-cols-4 gap-4</code></div>
+    </div>
+
+    <div class="task-card">
+      <span class="badge badge-hard">Haladó — 2. feladat</span>
+      <p class="task-title">Dark mode toggle</p>
+      <p class="task-desc">Hozz létre egy oldalt, ami Tailwind <code>dark:</code> előtaggal sötét módot is támogat. Legyen egy gomb, amely JavaScript segítségével hozzáadja/eltávolítja a <code>dark</code> osztályt a html elemről.</p>
+      <div class="section-label">Konfiguráció (tailwind.config.js)</div>
+      <div class="code-block">module.exports = {
+  darkMode: 'class',
+  // ...
+}</div>
+      <div class="section-label">Amit használj</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">dark:bg-gray-900 · dark:text-white · dark:border-gray-700 · transition-colors · document.documentElement.classList.toggle('dark')</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">Gomb JS: <code>document.documentElement.classList.toggle('dark')</code><br>Háttér: <code>bg-white dark:bg-gray-900 transition-colors duration-300</code></div>
+    </div>
+
+    <div class="task-card">
+      <span class="badge badge-hard">Haladó — 3. feladat</span>
+      <p class="task-title">Animált kártya hover effekt</p>
+      <p class="task-desc">Készíts 3 képességkártyát (pl. HTML, CSS, JS), ahol hoverelésre a kártya felnagyodik, az ikon színe megváltozik, és megjelenik egy "Részletek" gomb alulról csúszva. Használj Tailwind transition és transform osztályokat.</p>
+      <div class="section-label">Amit használj</div>
+      <p style="font-size:13px; color: var(--color-text-secondary);">group · hover:scale-105 · transition-transform · duration-300 · group-hover:text-blue-500 · opacity-0 · group-hover:opacity-100 · translate-y-4 · group-hover:translate-y-0</p>
+      <button class="hint-btn" onclick="toggleHint(this)">Mutass segítséget</button>
+      <div class="hint">Kártya: <code>group relative overflow-hidden transition-transform hover:scale-105</code><br>Rejtett gomb: <code>opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300</code></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+function toggleHint(btn) {
+  const hint = btn.nextElementSibling;
+  const visible = hint.style.display === 'block';
+  hint.style.display = visible ? 'none' : 'block';
+  btn.textContent = visible ? 'Mutass segítséget' : 'Elrejt';
+}
+</script>
